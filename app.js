@@ -1,37 +1,49 @@
-function filterTable(category, clickedButton) {
+function filterTable(category, clickedBtn) {
     let table = document.getElementById("myTable");
-    let allRows = table.querySelectorAll("tbody tr");
+    let rows = table.getElementsByTagName("tr");
     table.style.display = "table";
-    allRows.forEach(function (row) {
+    for (let i = 0; i < rows.length; i++) {
+        let row = rows[i];
+        if (i === 0) continue;
         if (category === "all" || row.classList.contains(category)) {
             row.style.display = "";
         } else {
             row.style.display = "none";
         }
-    });
+    }
+
     document.getElementById("searchBox").value = "";
-    let buttons = document.querySelectorAll(".btn");
-    buttons.forEach(btn => btn.classList.remove("active"));
-    clickedButton.classList.add("active");
+
+    let btns = document.getElementsByClassName("btn");
+    for (let i = 0; i < btns.length; i++) {
+        btns[i].classList.remove("active");
+    }
+
+    clickedBtn.classList.add("active");
 }
 
 function searchFilter() {
     let input = document.getElementById("searchBox");
-    let text = input.value.toLowerCase();
+    let text = input.value.toLowerCase().trim();
     let table = document.getElementById("myTable");
-    let rows = table.querySelectorAll("tbody tr");
-    if (text.trim() === "") {
+    let rows = table.getElementsByTagName("tr");
+
+    if (text === "") {
         table.style.display = "none";
         return;
     }
+
     table.style.display = "table";
 
-    rows.forEach(function (row) {
-        let name = row.cells[0].textContent.toLowerCase();
-        if (name.includes(text)) {
-            row.style.display = "";
+    for (let i = 0; i < rows.length; i++) {
+        if (i === 0) continue;
+
+        let name = rows[i].cells[0].textContent.toLowerCase();
+
+        if (name.indexOf(text) !== -1) {
+            rows[i].style.display = "";
         } else {
-            row.style.display = "none";
+            rows[i].style.display = "none";
         }
-    });
+    }
 }
